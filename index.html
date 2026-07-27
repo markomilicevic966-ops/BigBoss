@@ -33,6 +33,7 @@ body{
 
 }
 
+
 .logo{
     margin-top:80px;
     font-size:50px;
@@ -136,7 +137,6 @@ a{
 <body>
 
 
-
 <h1 class="logo">
 BigBoss Games
 </h1>
@@ -153,18 +153,14 @@ BigBoss Games
 
 
 <p>
-
 Independent game developer creating unique adventures,
 pixel worlds and challenging experiences for players around the world.
-
 </p>
 
 
 <p>
-
 Every game is created with passion, creativity and the goal
 to bring fun memories to gamers.
-
 </p>
 
 
@@ -182,9 +178,11 @@ GO TO GAMES
 
 </div>
 
+
 <div class="views">
-Views: <span id="viewCount">0</span>
+Views: <span id="viewCount">Loading...</span>
 </div>
+
 
 <div class="footer">
 
@@ -194,25 +192,38 @@ Views: <span id="viewCount">0</span>
 
 
 
-</body>
-
-
-
 <script>
 
 fetch("https://api.counterapi.dev/v1/bigbossgames/views/up")
+
 .then(response => response.json())
+
 .then(data => {
 
-    document.getElementById("viewCount").innerHTML = data.count;
+    if(data.count){
+
+        document.getElementById("viewCount").innerHTML = data.count;
+
+    }else{
+
+        document.getElementById("viewCount").innerHTML = "0";
+
+    }
 
 })
+
 .catch(error => {
+
+    document.getElementById("viewCount").innerHTML = "0";
 
     console.log(error);
 
 });
 
+
 </script>
+
+
+</body>
 
 </html>

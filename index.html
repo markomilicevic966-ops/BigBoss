@@ -199,11 +199,20 @@ Views: <span id="viewCount">0</span>
 
 
 <script>
-fetch("https://api.countapi.xyz/hit/BigBossGames/site")
+
+fetch("https://api.counterapi.dev/v1/bigbossgames/views/up")
 .then(response => response.json())
 .then(data => {
-    document.getElementById("viewCount").innerHTML = data.value;
+
+    document.getElementById("viewCount").innerHTML = data.count;
+
+})
+.catch(error => {
+
+    console.log(error);
+
 });
+
 </script>
 
 </html>

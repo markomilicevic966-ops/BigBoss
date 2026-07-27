@@ -24,6 +24,15 @@ body{
 }
 
 
+.views{
+
+    margin-top:20px;
+    font-size:18px;
+    color:#e6a000;
+    text-shadow:0 0 5px black;
+
+}
+
 .logo{
     margin-top:80px;
     font-size:50px;
@@ -173,7 +182,9 @@ GO TO GAMES
 
 </div>
 
-
+<div class="views">
+Views: <span id="viewCount">0</span>
+</div>
 
 <div class="footer">
 
@@ -184,5 +195,15 @@ GO TO GAMES
 
 
 </body>
+
+
+
+<script>
+fetch("https://api.countapi.xyz/hit/BigBossGames/site")
+.then(response => response.json())
+.then(data => {
+    document.getElementById("viewCount").innerHTML = data.value;
+});
+</script>
 
 </html>

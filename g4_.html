@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kings and Pigs</title>
+
+<style>
+
+body{
+    background-image:url("Kings01.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+/* ABOUT THE GAME */
+
+.about-frame{
+
+    background-image:url("card.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    max-width:650px;
+    margin:20px auto;
+
+    padding:20px;
+
+    border-radius:15px;
+    border:2px solid gold;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+
+}
+
+
+.about-frame h2{
+
+    color:#e6a000;
+
+}
+
+
+.about-frame p{
+
+    font-size:18px;
+    line-height:1.6;
+
+}
+
+.about-frame1{
+
+    background-image:url("card.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    max-width:650px;
+    margin:20px auto;
+
+    padding:20px;
+
+    border-radius:15px;
+    border:2px solid gold;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+
+}
+
+
+.about-frame1 h2{
+
+    color:#e6a000;
+
+}
+
+.about-frame1 p{
+
+    font-size:12px;
+    line-height:1.6;
+
+}
+
+/* NOVO - OKVIR ZA SLIDESHOW */
+
+.slider-frame{
+    background-image:url("card.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:inline-block;
+    padding:15px;
+    border-radius:15px;
+    border:2px solid gold;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.slider img{
+    width:600px;
+    max-width:90%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+video{
+    width:350px;
+    max-width:90%;
+    height:auto;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+}
+
+.video-frame{
+    background-image:url("card.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:inline-block;
+    padding:15px;
+    border-radius:15px;
+    border:2px solid gold;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+button{
+    background:#e6a000;
+    color:white;
+    border:none;
+    padding:12px 40px;
+    font-size:20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ffbf00;
+}
+
+.buy{
+    margin-top:30px;
+}
+
+a{
+    color:#00ffcc;
+    font-size:18px;
+    text-decoration:none;
+}
+
+#videoBox{
+    display:none;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Kings and Pigs</h1>
+
+<div class="about-frame">
+
+<h2>About the Game</h2>
+
+<p>
+Kings and Pigs is a 2D pixel-art platformer where you play as a brave king. Explore challenging levels, defeat enemy pigs, collect diamonds and avoid dangerous traps to unlock the exit.
+</p>
+</div>
+
+<!-- SAMO OVO JE PROMENJENO -->
+
+<div class="slider-frame">
+    <div class="slider">
+        <img id="slide" src="Kings.jpg">
+    </div>
+</div>
+
+<br>
+<br>
+<button onclick="showVideo()">WATCH GAMEPLAY</button>
+
+<br><br>
+
+
+
+<div id="videoBox">
+
+    <div class="video-frame">
+
+        <video preload="none" muted loop playsinline controls>
+            <source src="gameplay4.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+    </div>
+
+    <br><br>
+
+    <button onclick="hideVideo()">HIDE VIDEO</button>
+
+</div>
+
+<script>
+
+let slike=[
+"Kings.jpg",
+"Kings2.jpg",
+"Kings3.jpg",
+"Kings4.jpg"
+];
+
+let i=0;
+
+setInterval(function(){
+
+    i++;
+
+    if(i>=slike.length){
+        i=0;
+    }
+
+    document.getElementById("slide").src=slike[i];
+
+},3000);
+
+function showVideo(){
+    document.getElementById("videoBox").style.display="block";
+    document.querySelector("video").play().catch(() => {});
+}
+
+function hideVideo(){
+    document.querySelector("video").pause();
+    document.getElementById("videoBox").style.display="none";
+}
+
+</script>
+
+<div class="buy">
+
+<a href="https://marko123456.itch.io/kings-and-pigs" target="_blank" rel="noopener noreferrer">
+    <button>BUY</button>
+</a>
+
+</div>
+
+<br><br>
+
+<div class="about-frame1">
+
+<h2>Platform</h2>
+
+<p>
+✅ Android APK Supported<br><br>
+❌ iOS Version - Coming Soon
+</p>
+
+</div>
+
+<a href="games.html">⬅ Back to games</a>
+
+</body>
+</html>

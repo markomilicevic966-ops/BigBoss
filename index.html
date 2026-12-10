@@ -208,34 +208,41 @@ Views: <span id="viewCount">Loading...</span>
 
 
 <script>
+(async function () {
+    const viewCount = document.getElementById("viewCount");
+    const api = "https://abacus.jasoncameron.dev";
+    const counter = "markomilicevic966-ops.github.io-bigboss/views";
+    const sessionKey = "bigboss_visit_last_seen";
+    const sessionDuration = 30 * 60 * 1000;
+    const now = Date.now();
+    let alreadyCounted = false;
+    try {
+        const previous = Number(sessionStorage.getItem(sessionKey));
+        alreadyCounted = previous > 0 && now - previous < sessionDuration;
+        if (alreadyCounted) sessionStorage.setItem(sessionKey, String(now));
+    } catch (_) { /* Storage may be blocked by browser settings. */ }
 
-fetch("https://api.counterapi.dev/v1/bigbossgames/views/up")
-
-.then(response => response.json())
-
-.then(data => {
-
-    if(data.count){
-
-        document.getElementById("viewCount").innerHTML = data.count;
-
-    }else{
-
-        document.getElementById("viewCount").innerHTML = "0";
-
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+        const action = alreadyCounted ? "get" : "hit";
+        const response = await fetch(`${api}/${action}/${counter}`, {
+            cache: "no-store", signal: controller.signal
+        });
+        if (!response.ok) throw new Error("Counter HTTP " + response.status);
+        const data = await response.json();
+        if (!Number.isSafeInteger(data.value) || data.value < 0) {
+            throw new Error("Invalid counter response");
+        }
+        try { sessionStorage.setItem(sessionKey, String(Date.now())); } catch (_) {}
+        viewCount.textContent = data.value.toLocaleString("en-US");
+    } catch (error) {
+        viewCount.textContent = "Unavailable";
+        console.warn("Visit counter:", error);
+    } finally {
+        clearTimeout(timeout);
     }
-
-})
-
-.catch(error => {
-
-    document.getElementById("viewCount").innerHTML = "0";
-
-    console.log(error);
-
-});
-
-
+})();
 </script>
 
 

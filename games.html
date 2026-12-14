@@ -66,6 +66,29 @@ a{
     text-shadow:0 0 5px black;
 
 }
+
+.pagination{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:35px auto 10px;
+}
+.pagination a, .pagination span{
+    display:inline-block;
+    padding:10px 18px;
+    border:2px solid gold;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+}
+.pagination a:hover, .pagination [aria-current="page"]{
+    background:#e6a000;
+    color:black;
+}
 </style>
 </head>
 
@@ -112,6 +135,12 @@ a{
 </div>
 
 </div>
+
+<nav class="pagination" aria-label="Game pages">
+    <span aria-current="page">1</span>
+    <a href="games2.html">2</a>
+    <a href="games2.html">Next &gt;</a>
+</nav>
 
 <div class="views">
 Views: <span id="viewCount">Loading...</span>

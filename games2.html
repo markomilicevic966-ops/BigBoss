@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigBoss Games - Page 2</title>
+<style>
+body{
+    background-image:url("background.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.game{
+    background-image:url("card.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    padding:20px;
+    width:280px;
+    border-radius:15px;
+    border:2px solid gold;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.game img{
+    width:250px;
+    height:250px;
+    object-fit:cover;
+}
+
+button{
+    background:#e6a000;
+    border:none;
+    padding:12px 30px;
+    font-size:18px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+a{
+    text-decoration:none;
+    color:white;
+}
+
+.views{
+
+    margin-top:20px;
+    font-size:18px;
+    color:#e6a000;
+    text-shadow:0 0 5px black;
+
+}
+
+.pagination{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:35px auto 10px;
+}
+.pagination a, .pagination span{
+    display:inline-block;
+    padding:10px 18px;
+    border:2px solid gold;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+}
+.pagination a:hover, .pagination [aria-current="page"]{
+    background:#e6a000;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<h1>BigBoss Games</h1>
+<h2>Page 2</h2>
+
+<div class="container">
+
+<div class="game">
+<h2>Bus Career</h2>
+<img src="Bus01.png" alt="Bus Career">
+<br><br>
+<a href="g6_.html"><button>View Details</button></a>
+</div>
+
+</div>
+
+<nav class="pagination" aria-label="Game pages">
+    <a href="games.html">&lt; Previous</a>
+    <a href="games.html">1</a>
+    <span aria-current="page">2</span>
+</nav>
+
+<div class="views">
+Views: <span id="viewCount">Loading...</span>
+</div>
+
+<script>
+(async function () {
+    const viewCount = document.getElementById("viewCount");
+    const api = "https://abacus.jasoncameron.dev";
+    const counter = "markomilicevic966-ops.github.io-bigboss/views";
+    const sessionKey = "bigboss_visit_last_seen";
+    const sessionDuration = 30 * 60 * 1000;
+    const now = Date.now();
+    let alreadyCounted = false;
+    try {
+        const previous = Number(sessionStorage.getItem(sessionKey));
+        alreadyCounted = previous > 0 && now - previous < sessionDuration;
+        if (alreadyCounted) sessionStorage.setItem(sessionKey, String(now));
+    } catch (_) { /* Storage may be blocked by browser settings. */ }
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+        const action = alreadyCounted ? "get" : "hit";
+        const response = await fetch(`${api}/${action}/${counter}`, {
+            cache: "no-store", signal: controller.signal
+        });
+        if (!response.ok) throw new Error("Counter HTTP " + response.status);
+        const data = await response.json();
+        if (!Number.isSafeInteger(data.value) || data.value < 0) {
+            throw new Error("Invalid counter response");
+        }
+        try { sessionStorage.setItem(sessionKey, String(Date.now())); } catch (_) {}
+        viewCount.textContent = data.value.toLocaleString("en-US");
+    } catch (error) {
+        viewCount.textContent = "Unavailable";
+        console.warn("Visit counter:", error);
+    } finally {
+        clearTimeout(timeout);
+    }
+})();
+</script>
+
+</body>
+</html>

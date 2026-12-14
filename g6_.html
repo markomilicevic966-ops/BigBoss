@@ -166,6 +166,43 @@ a{
     margin-top:20px;
 }
 
+
+/* Windows system requirements */
+.requirements-button{
+    margin-top:18px;
+    max-width:100%;
+    padding:12px 20px;
+    font-size:16px;
+}
+.requirements-dialog{
+    box-sizing:border-box;
+    width:min(900px, calc(100% - 24px));
+    max-height:88vh;
+    max-height:88dvh;
+    overflow:auto;
+    background:#171717;
+    color:white;
+    border:2px solid gold;
+    border-radius:15px;
+    padding:clamp(14px, 3vw, 28px);
+    box-shadow:0 0 25px rgba(0,0,0,.8);
+    text-align:left;
+}
+.requirements-dialog::backdrop{background:rgba(0,0,0,.78);}
+.requirements-dialog h2{color:#e6a000; text-align:center; margin:0 0 8px;}
+.requirements-dialog h3{color:#e6a000; font-size:18px; margin:0 0 12px;}
+.requirements-note{font-size:14px; color:#ddd; text-align:center; margin:0 0 20px;}
+.requirements-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;}
+.requirements-card{border:1px solid #8f7130; border-radius:10px; padding:14px; background:rgba(255,255,255,.035); min-width:0;}
+.requirements-card dl{margin:0; font-size:15px; line-height:1.45;}
+.requirements-card dt{font-weight:bold; color:#f1cc75; margin-top:10px;}
+.requirements-card dd{margin:2px 0 0; overflow-wrap:anywhere;}
+.requirements-extra{margin-top:18px; font-size:15px; line-height:1.5;}
+.requirements-extra ul{padding-left:20px;}
+.requirements-close{text-align:center; margin-top:20px;}
+.requirements-close button{font-size:16px; padding:10px 25px;}
+@media(max-width:600px){.requirements-grid{grid-template-columns:1fr;}}
+
 </style>
 
 </head>
@@ -270,9 +307,52 @@ function hideVideo(){
 ❌ iOS Version - Coming Soon
 </p>
 
+<button type="button" class="requirements-button" aria-haspopup="dialog" aria-controls="requirementsDialog" onclick="document.getElementById('requirementsDialog').showModal()">SYSTEM REQUIREMENTS (PC)</button>
+
 </div>
 
 <a href="games2.html">⬅ Back to games</a>
+
+
+<dialog id="requirementsDialog" class="requirements-dialog" aria-labelledby="requirementsTitle">
+<h2 id="requirementsTitle">Windows System Requirements</h2>
+<p class="requirements-note">Estimated requirements. Actual performance may vary.</p>
+<div class="requirements-grid">
+<section class="requirements-card">
+<h3>Minimum System Requirements</h3>
+<dl>
+<dt>OS</dt><dd>Windows 10 / 11 (64-bit)</dd>
+<dt>Processor</dt><dd>Intel Core i3-4160 / AMD FX-6300</dd>
+<dt>Memory</dt><dd>4 GB RAM</dd>
+<dt>Graphics</dt><dd>Intel HD Graphics 4600 / NVIDIA GeForce GT 730</dd>
+<dt>Graphics API</dt><dd>OpenGL 3.3 or higher</dd>
+<dt>Storage</dt><dd>500 MB available space</dd>
+<dt>Resolution</dt><dd>1280 × 720</dd>
+<dt>Graphics settings</dt><dd>Low</dd>
+</dl>
+</section>
+<section class="requirements-card">
+<h3>Recommended System Requirements</h3>
+<dl>
+<dt>OS</dt><dd>Windows 10 / 11 (64-bit)</dd>
+<dt>Processor</dt><dd>Intel Core i5-8400 / AMD Ryzen 5 2600</dd>
+<dt>Memory</dt><dd>8 GB RAM</dd>
+<dt>Graphics</dt><dd>NVIDIA GeForce GTX 1050 Ti / AMD Radeon RX 570</dd>
+<dt>Graphics API</dt><dd>OpenGL 3.3 or higher</dd>
+<dt>Storage</dt><dd>500 MB available space (SSD recommended)</dd>
+<dt>Resolution</dt><dd>1920 × 1080</dd>
+<dt>Graphics settings</dt><dd>High / Ultra</dd>
+</dl>
+</section>
+</div>
+<section class="requirements-extra"><h3>Additional Information</h3><ul>
+<li>Keyboard and mouse support</li>
+<li>Adjustable graphics settings</li>
+<li>Automatic graphics optimization</li>
+<li>Fullscreen, Borderless and Windowed modes</li>
+</ul></section>
+<form method="dialog" class="requirements-close"><button type="submit" autofocus>CLOSE</button></form>
+</dialog>
 
 </body>
 </html>

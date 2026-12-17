@@ -93,6 +93,116 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<style>
+#kp-rotate-gate{position:fixed;inset:0;z-index:2147483647;display:none;place-items:center;box-sizing:border-box;padding:24px;background:radial-gradient(ellipse at 50% 36%,#34354b,#10121c 70%);color:#fff3d9;font-family:system-ui,-apple-system,sans-serif;text-align:center;touch-action:none}
+html.kp-portrait #kp-rotate-gate{display:grid}
+html.kp-portrait #canvas{visibility:hidden;pointer-events:none}
+#kp-rotate-gate .kp-card{width:min(100%,330px);box-sizing:border-box;padding:30px 18px;border:2px solid #c99a48;border-radius:20px;background:#141925;box-shadow:0 18px 64px #0008}
+#kp-rotate-gate .kp-illustration{height:112px;position:relative;display:grid;place-items:center;margin:0 auto 18px}
+#kp-rotate-gate .kp-device{width:74px;height:44px;border:4px solid #f1cd82;border-radius:9px;position:relative;transform:rotate(-27deg);box-shadow:inset 0 0 0 4px #141925;background:#55556e}
+#kp-rotate-gate .kp-device:after{content:"";position:absolute;right:4px;top:16px;width:4px;height:12px;border-radius:2px;background:#f1cd82}
+#kp-rotate-gate .kp-arrow{position:absolute;font-size:48px;line-height:1;color:#f1cd82;right:calc(50% - 72px);top:0}
+#kp-rotate-gate h1{font-size:clamp(21px,5.5vw,29px);line-height:1.2;margin:0 0 12px;color:#ffe2a7}
+#kp-rotate-gate p{font-size:16px;margin:0 0 11px;line-height:1.5;color:#e0e2ed}
+#kp-rotate-gate .kp-secondary{font-size:14px;color:#c1c2cc;margin:0}
+</style>
+<script>
+(function(){
+  "use strict";
+  const mobile = () => Boolean(
+    navigator.userAgentData?.mobile ||
+    /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && matchMedia("(pointer: coarse)").matches)
+  );
+  const portrait = () => {
+    if (!mobile()) return false;
+    // Screen orientation is important when the game is embedded in a 16:9 iframe.
+    const type = screen.orientation?.type;
+    if (typeof type === "string" && type.startsWith("portrait")) return true;
+    if (typeof type === "string" && type.startsWith("landscape")) {
+      return window === window.top && innerHeight > innerWidth;
+    }
+    if (typeof window.orientation === "number") {
+      return Math.abs(window.orientation) !== 90;
+    }
+    return screen.height > screen.width || innerHeight > innerWidth;
+  };
+  window.kingsPigsMobile = mobile();
+  window.kingsPigsPortraitBlocked = portrait();
+
+  function updateOrientation() {
+    const next = portrait();
+    const previous = window.kingsPigsPortraitBlocked;
+    window.kingsPigsPortraitBlocked = next;
+    window.kingsPigsMobile = mobile();
+    document.documentElement.classList.toggle("kp-portrait",next);
+    const gate = document.getElementById("kp-rotate-gate");
+    if (gate) gate.setAttribute("aria-hidden",String(!next));
+    const canvas = document.getElementById("canvas");
+    if (canvas && next) {
+      canvas.blur();
+      canvas.inert = true;
+    } else if (canvas) {
+      canvas.inert = false;
+      if (previous) canvas.focus({preventScroll:true});
+    }
+    // If the engine previously placed only the canvas in fullscreen, the
+    // overlay needs the document's normal top layer to be visible.
+    if (next && document.fullscreenElement === canvas && document.exitFullscreen) {
+      document.exitFullscreen().catch(()=>{});
+    }
+  }
+  window.kingsPigsFullscreen = async function(toggle) {
+    try {
+      if (document.fullscreenElement) {
+        if (toggle && document.exitFullscreen) await document.exitFullscreen();
+        return;
+      }
+      if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+        if (mobile() && screen.orientation?.lock) {
+          try { await screen.orientation.lock("landscape"); } catch (_) {}
+        }
+      }
+    } catch (_) { /* Browser / iframe may decline fullscreen. Rotate gate still applies. */ }
+  };
+
+  function createGate() {
+    if (!document.getElementById("kp-rotate-gate")) {
+      const gate = document.createElement("div");
+      gate.id = "kp-rotate-gate";
+      gate.setAttribute("role","dialog");
+      gate.setAttribute("aria-label","Rotate your phone to play");
+      gate.setAttribute("aria-modal","true");
+      gate.innerHTML = '<div class="kp-card"><div class="kp-illustration" aria-hidden="true"><span class="kp-device"></span><span class="kp-arrow">↻</span></div><h1>Rotate your phone</h1><p>Turn your phone sideways to play.</p><p lang="sr" class="kp-secondary">Okreni telefon vodoravno da bi nastavio igru.</p></div>';
+      document.body.appendChild(gate);
+    }
+    updateOrientation();
+  }
+  document.documentElement.classList.toggle("kp-portrait",window.kingsPigsPortraitBlocked);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",createGate,{once:true});
+  else createGate();
+
+  function orientationChanged() {
+    updateOrientation();
+    // Some phones report new screen dimensions after the first event.
+    setTimeout(updateOrientation,150);
+    setTimeout(updateOrientation,400);
+  }
+  addEventListener("resize",orientationChanged);
+  addEventListener("orientationchange",orientationChanged);
+  addEventListener("pageshow",orientationChanged);
+  document.addEventListener("fullscreenchange",orientationChanged);
+  document.addEventListener("visibilitychange",orientationChanged);
+  screen.orientation?.addEventListener("change",orientationChanged);
+  matchMedia("(orientation: portrait)").addEventListener?.("change",orientationChanged);
+  for (const eventName of ["keydown","keyup","pointerdown","pointerup","click","touchstart","touchend","touchmove"]) {
+    window.addEventListener(eventName,event=>{
+      if(window.kingsPigsPortraitBlocked){event.preventDefault();event.stopImmediatePropagation();}
+    },{capture:true,passive:false});
+  }
+})();
+</script>
 
 	</head>
 	<body>
@@ -136,7 +246,7 @@ body {
 </script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7333500,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7334636,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

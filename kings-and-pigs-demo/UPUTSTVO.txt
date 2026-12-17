@@ -1,0 +1,26 @@
+KINGS AND PIGS – FREE WEB DEMO (LEVEL 1)
+=======================================
+Ovo je gotov Godot Web export; ne zahteva instalaciju igre ni Godota.
+
+GitHub Pages:
+1. Raspakuj ZIP. Napravi folder kings-and-pigs-demo u repozitorijumu sajta.
+2. U folder ubaci SVE fajlove iz ZIP-a zajedno, bez preimenovanja.
+3. Otvori https://markomilicevic966-ops.github.io/BigBoss/kings-and-pigs-demo/index.html
+   (ako si izabrao navedenu putanju i GitHub Pages je objavljen).
+4. Dugme Try Before Buy na sajtu povezi na kings-and-pigs-demo/index.html.
+
+Primer HTML linka u games.html:
+<a href="kings-and-pigs-demo/index.html" target="_blank" rel="noopener">Try Before Buy</a>
+
+Za iframe: koristi allow="fullscreen" i allowfullscreen; preporučeni odnos 16:9.
+Ne otvaraj index.html dvoklikom iz menadzera fajlova (file://); potreban je HTTP/HTTPS.
+Lokalno na PC-ju, ako je Python instaliran: u folderu pokreni
+python -m http.server 8000
+pa u browseru otvori http://localhost:8000
+
+PC: A/D ili strelice, Space/W/skok, J/K napad, Escape pauza.
+Telefon: landscape (vodoravno), joystick i dugmici na ekranu.
+Podrzani su moderni browseri s WebGL 2, WebAssembly, AudioWorklet i DecompressionStream.
+Klikni Play Demo da pokrenes zvuk. Buy Full Game vodi na originalnu itch.io stranicu.
+Godot export: 4.8.stable, Compatibility, bez niti (ne trebaju COOP/COEP zaglavlja).
+Ucitavanje koristi gzip kompresovani index.wasm.gz (nemoj ga raspakovati ili preimenovati).

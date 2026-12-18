@@ -1,0 +1,19 @@
+LOTE PILOTO — 5 MODELOS
+
+Copias conservadoras, com reducao aproximada de 75,68% dos triangulos.
+Templo: reutilizada a versao refinada do teste anterior.
+Piramide, pilar, planta e urna: novas copias com transferencia de normais da malha original.
+Nenhuma textura foi redimensionada nesta etapa.
+
+Verificacoes realizadas:
+- Arquivos GLB exportados e reimportados no Blender.
+- Contagem de triangulos, UVs, materiais e resolucoes das texturas.
+- Hash dos arquivos originais antes e depois, sem alteracoes.
+
+A validacao tecnica OK no relatorio nao significa ausencia de perdas visuais.
+O templo teve comparacao visual no teste anterior; os quatro modelos novos ainda precisam de revisao lado a lado com os originais.
+Nao sao versoes low poly finais nem um pacote pronto para venda.
+Nao houve alteracao do projeto Unity ou de seus modelos originais.
+
+Resumo.csv: numeros antes/depois.
+Relatorio.json: detalhes da validacao por arquivo.

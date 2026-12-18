@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Try the first route of Bus Driver Career by BigBoss Games in your browser.">
+  <title>Bus Driver Career – Free Demo | BigBoss Games</title>
+  <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png">
+  <link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+  <style>
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#101d29; color:white; touch-action:none; overscroll-behavior:none; }
+    #canvas { display:block; position:fixed; inset:0; width:100vw; height:100vh; width:100dvw; height:100dvh; margin:0; padding:0; border:0; }
+    #canvas:focus { outline:none; }
+    #status { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; background:#101d29; font:16px system-ui, sans-serif; z-index:10; }
+    #status[hidden], #rotate-gate[hidden], #status-progress[hidden], #status-notice[hidden] { display:none !important; }
+    #status-splash { display:block; max-width:40vw; max-height:42vh; object-fit:contain; }
+    #status-progress { width:min(65vw,480px); height:14px; accent-color:#38bed5; }
+    #status-notice { max-width:min(80vw,680px); padding:16px; border:1px solid #a85f65; background:#42252c; border-radius:10px; white-space:pre-wrap; text-align:center; }
+    #rotate-gate { position:fixed; inset:0; z-index:100; box-sizing:border-box; display:grid; place-content:center; justify-items:center; text-align:center; padding:28px; background:#101d29; color:#fff; font:16px system-ui,-apple-system,sans-serif; touch-action:none; }
+    #rotate-gate svg { width:116px; height:116px; color:#80ddec; margin-bottom:24px; }
+    #rotate-gate h1 { margin:0 0 12px; font-size:clamp(22px,6vw,32px); line-height:1.25; }
+    #rotate-gate p { color:#c5d5df; margin:6px 0; max-width:320px; line-height:1.5; }
+    #rotate-gate .brand { color:#80ddec; margin-bottom:20px; font-size:13px; font-weight:700; letter-spacing:1px; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0">Your browser does not support the canvas tag.</canvas>
+  <noscript>Your browser does not support JavaScript.</noscript>
+  <div id="status" hidden aria-live="polite">
+    <img id="status-splash" src="index.png" alt="">
+    <progress id="status-progress"></progress>
+    <div id="status-notice" hidden></div>
+  </div>
+  <div id="rotate-gate" hidden role="dialog" aria-modal="true" aria-labelledby="rotate-title">
+    <div class="brand">BIGBOSS GAMES · BUS DRIVER CAREER</div>
+    <svg viewBox="0 0 112 112" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="11" y="10" width="34" height="60" rx="6" opacity=".8"/>
+      <path d="M24 63h8"/>
+      <rect x="42" y="75" width="60" height="34" rx="6"/>
+      <path d="M95 88v8M53 16c24 0 42 18 42 42"/>
+      <path d="m86 49 9 9 9-9"/>
+    </svg>
+    <h1 id="rotate-title">Rotate your phone</h1>
+    <p>Turn your phone horizontally to play.</p>
+    <p>Okreni telefon horizontalno da bi pokrenuo igricu.</p>
+  </div>
+  <script>
+// GitHub's browser uploader limits individual files to 25 MiB.
+// Restore compressed game files in the browser, without changing the Godot pack.
+(() => {
+  const fetchOriginal = window.fetch.bind(window);
+  const files = {
+    "index.pck": {size: 30559624, type: "application/octet-stream"},
+    "index.wasm": {size: 32012415, type: "application/wasm"}
+  };
+  const folder = new URL(".", document.baseURI);
+  window.fetch = async (input, init) => {
+    const address = typeof input === "string" ? input : (input instanceof URL ? input.href : input.url);
+    const url = new URL(address, document.baseURI);
+    const name = url.pathname.split("/").pop();
+    const info = files[name];
+    if (!info || url.origin !== folder.origin ||
+        url.pathname !== folder.pathname + name) {
+      return fetchOriginal(input, init);
+    }
+    url.pathname += ".gz";
+    const response = await fetchOriginal(url.href, init);
+    if (!response.ok) return response;
+    let bytes = new Uint8Array(await response.arrayBuffer());
+    // A host may already have transparently decoded Content-Encoding: gzip.
+    if (bytes[0] === 31 && bytes[1] === 139) {
+      if (typeof DecompressionStream === "undefined") {
+        throw new Error("Please update your browser to play this demo.");
+      }
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    if (bytes.byteLength !== info.size) {
+      throw new Error("Invalid or incomplete game file: " + name);
+    }
+    return new Response(bytes, {headers: {
+      "Content-Type": info.type,
+      "Content-Length": String(info.size)
+    }});
+  };
+})();
+</script>
+  <script src="index.js"></script>
+  <script>
+    const GODOT_CONFIG = {
+      "args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8,
+      "ensureCrossOriginIsolationHeaders": false, "executable": "index",
+      "experimentalVK": false,
+      "fileSizes": {"index.pck": 30559624, "index.wasm": 32012415},
+      "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4
+    };
+    const GODOT_THREADS_ENABLED = false;
+    const engine = new Engine(GODOT_CONFIG);
+    const canvas = document.getElementById("canvas");
+    const status = document.getElementById("status");
+    const progress = document.getElementById("status-progress");
+    const notice = document.getElementById("status-notice");
+    const gate = document.getElementById("rotate-gate");
+    const portrait = window.matchMedia("(orientation: portrait)");
+    const coarse = window.matchMedia("(pointer: coarse)");
+
+    let starting = false;
+    let started = false;
+    let blocked = false;
+
+    function isMobileDevice() {
+      return Boolean(
+        (navigator.userAgentData && navigator.userAgentData.mobile) ||
+        /Android|iPhone|iPad|iPod|IEMobile|Mobile/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ||
+        (coarse.matches && navigator.maxTouchPoints > 0)
+      );
+    }
+    function isBlocked() {
+      return isMobileDevice() && portrait.matches;
+    }
+    function showFailure(error) {
+      console.error(error);
+      status.hidden = false;
+      progress.hidden = true;
+      notice.hidden = false;
+      notice.textContent = error instanceof Error ? error.message : String(error);
+    }
+    async function startDemo() {
+      // Never download/start the Godot executable while a phone is upright.
+      if (starting || started || isBlocked()) return;
+      starting = true;
+      status.hidden = false;
+      try {
+        const missing = Engine.getMissingFeatures({threads: GODOT_THREADS_ENABLED});
+        if (missing.length) {
+          throw new Error("Your browser cannot run this game:\n" + missing.join("\n"));
+        }
+        await engine.startGame({
+          onProgress(current,total) {
+            if (current > 0 && total > 0) {
+              progress.max = total;
+              progress.value = current;
+            } else {
+              progress.removeAttribute("value");
+              progress.removeAttribute("max");
+            }
+          }
+        });
+        started = true;
+        status.hidden = true;
+      } catch (error) {
+        showFailure(error);
+      } finally {
+        updateOrientation();
+      }
+    }
+    function updateOrientation() {
+      const nextBlocked = isBlocked();
+      const wasBlocked = blocked;
+      blocked = nextBlocked;
+      gate.hidden = !blocked;
+      canvas.style.visibility = blocked ? "hidden" : "visible";
+      canvas.style.pointerEvents = blocked ? "none" : "auto";
+      canvas.inert = blocked;
+      if (blocked) {
+        if (document.activeElement === canvas) canvas.blur();
+      } else if (!starting && !started) {
+        startDemo();
+      } else if (started && wasBlocked) {
+        canvas.focus({preventScroll:true});
+      }
+    }
+    function listenMedia(query) {
+      if (query.addEventListener) query.addEventListener("change", updateOrientation);
+      else if (query.addListener) query.addListener(updateOrientation);
+    }
+    listenMedia(portrait);
+    listenMedia(coarse);
+    window.addEventListener("resize", updateOrientation);
+    window.addEventListener("orientationchange", updateOrientation);
+    // Prevent accidental game inputs while the full-screen orientation notice is visible.
+    for (const type of ["keydown", "keyup", "pointerdown", "pointerup", "touchstart", "touchend", "click", "contextmenu", "wheel"]) {
+      window.addEventListener(type, event => {
+        if (blocked) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, {capture:true, passive:false});
+    }
+    updateOrientation();
+  </script>
+</body>
+</html>
